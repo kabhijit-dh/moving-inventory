@@ -23,7 +23,7 @@ async function authFetch(url, options = {}) {
 }
 
 export async function findFolderByName(name, parentId = null) {
-  const escaped = name.replace(/'/g, "\'");
+  const escaped = name.replace(/'/g, "\\'");
   let q = `name = '${escaped}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`;
   if (parentId) {
     q += ` and '${parentId}' in parents`;
@@ -40,7 +40,7 @@ export async function findFolderByName(name, parentId = null) {
 }
 
 export async function findFileInFolder(name, parentId, mimeType = null) {
-  const escaped = name.replace(/'/g, "\'");
+  const escaped = name.replace(/'/g, "\\'");
   let q = `name = '${escaped}' and '${parentId}' in parents and trashed = false`;
   if (mimeType) {
     q += ` and mimeType = '${mimeType}'`;
