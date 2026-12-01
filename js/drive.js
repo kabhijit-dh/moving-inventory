@@ -113,17 +113,8 @@ export async function uploadJpegToFolder(blob, fileName, folderId) {
   const delimiter = `\r\n--${boundary}\r\n`;
   const closeDelimiter = `\r\n--${boundary}--`;
 
-  const metaPart =
-    delimiter +
-    'Content-Type: application/json; charset=UTF-8
-
-' +
-    JSON.stringify(metadata);
-  const mediaHeader =
-    delimiter +
-    'Content-Type: image/jpeg
-
-';
+  const metaPart = delimiter +  'Content-Type: application/json; charset=UTF-8\r\n' +    JSON.stringify(metadata);
+  const mediaHeader = delimiter +     'Content-Type: image/jpeg\r\n';
 
   const bodyBlob = new Blob([metaPart, mediaHeader, blob, closeDelimiter], {
     type: `multipart/related; boundary=${boundary}`
