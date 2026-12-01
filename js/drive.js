@@ -110,11 +110,8 @@ export async function uploadJpegToFolder(blob, fileName, folderId) {
     mimeType: 'image/jpeg'
   };
   const boundary = '-------moving_inv_boundary_' + Date.now();
-  const delimiter = `
---${boundary}
-`;
-  const closeDelimiter = `
---${boundary}--`;
+  const delimiter = `\r\n--${boundary}\r\n`;
+  const closeDelimiter = `\r\n--${boundary}--`;
 
   const metaPart =
     delimiter +
